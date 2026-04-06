@@ -1,0 +1,19 @@
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Program7Test {
+
+    @Test
+    void testMainOutput() {
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(output));
+
+        Program7.main(new String[]{});
+
+        String expected = "This is Program 7 - Maven Jenkins Demo";
+        assertTrue(output.toString().contains(expected));
+    }
+}
